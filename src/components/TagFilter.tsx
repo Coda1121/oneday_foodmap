@@ -26,7 +26,7 @@ export default function TagFilter({ tags, selected, onChange }: Props) {
         if (catTags.length === 0) return null;
         return (
           <div key={cat}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#b09080' }}>
               {TAG_CATEGORY_LABELS[cat]}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -36,11 +36,12 @@ export default function TagFilter({ tags, selected, onChange }: Props) {
                   <button
                     key={tag.tag_id}
                     onClick={() => toggle(tag.label)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
+                    className="px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150 border"
+                    style={
                       active
-                        ? 'bg-[#ff792c] text-white shadow-sm shadow-orange-500/30'
-                        : 'bg-white/10 text-white/70 border border-white/10 hover:bg-white/18 hover:text-white'
-                    }`}
+                        ? { background: '#8b5e3c', color: '#faf8f4', borderColor: '#8b5e3c', boxShadow: '0 2px 8px rgba(42,26,14,0.14)' }
+                        : { background: 'rgba(139,94,60,0.06)', color: '#6b5244', borderColor: '#ddd4c5' }
+                    }
                   >
                     {tag.label}
                   </button>

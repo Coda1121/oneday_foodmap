@@ -11,9 +11,6 @@ interface Props {
   onRefresh: () => void;
 }
 
-const inputCls = 'px-4 py-2 rounded-xl border border-white/10 text-white placeholder-white/25 focus:outline-none focus:ring-2 focus:ring-[#ff792c]/40 focus:border-[#ff792c]/60 text-sm transition-all';
-const inputStyle = { background: 'rgba(255,255,255,0.06)' };
-
 export default function TagManager({ tags, restaurants, onRefresh }: Props) {
   const [newLabel, setNewLabel] = useState('');
   const [newCategory, setNewCategory] = useState<TagCategory>('cuisine');
@@ -55,36 +52,48 @@ export default function TagManager({ tags, restaurants, onRefresh }: Props) {
     });
   }
 
+  const inputStyle: React.CSSProperties = {
+    padding: '8px 16px',
+    borderRadius: '12px',
+    border: '1px solid #ddd4c5',
+    background: '#f0efeb',
+    color: '#2a1a0e',
+    fontSize: '0.875rem',
+    outline: 'none',
+  };
+
   return (
     <div className="space-y-6">
       {/* Add form */}
       <form onSubmit={handleAdd} className="flex flex-wrap gap-3 items-end">
         <div>
-          <label className="block text-xs font-medium text-white/45 mb-1.5">標籤名稱</label>
+          <label className="block text-xs font-medium mb-1.5" style={{ color: '#a89080' }}>標籤名稱</label>
           <input
             type="text"
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
             placeholder="新增標籤"
-            className={`${inputCls} w-44`}
-            style={inputStyle}
+            style={{ ...inputStyle, width: '176px' }}
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-white/45 mb-1.5">分類</label>
+          <label className="block text-xs font-medium mb-1.5" style={{ color: '#a89080' }}>分類</label>
           <select
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value as TagCategory)}
-            className={inputCls}
-            style={inputStyle}
+            style={{ ...inputStyle, background: '#f0efeb' }}
           >
             {categories.map((c) => (
-              <option key={c} value={c} style={{ background: '#1a0800' }}>{TAG_CATEGORY_LABELS[c]}</option>
+              <option key={c} value={c} style={{ background: '#faf8f4', color: '#2a1a0e' }}>{TAG_CATEGORY_LABELS[c]}</option>
             ))}
           </select>
         </div>
-        <button type="submit" disabled={pending || !newLabel.trim()}
-          className="px-5 py-2 rounded-xl bg-[#ff792c] text-white text-sm font-semibold hover:bg-[#e8681e] transition-colors disabled:opacity-50 shadow-lg shadow-orange-500/20">
+        <button
+          type="submit"
+          disabled={pending || !newLabel.trim()}
+          className="px-5 py-2 rounded-xl text-white text-sm font-semibold transition-colors disabled:opacity-50"
+          style={{ background: '#8b5e3c', boxShadow: '0 2px 10px rgba(42,26,14,0.14)' }}
+        >
           新增
         </button>
       </form>
@@ -95,17 +104,19 @@ export default function TagManager({ tags, restaurants, onRefresh }: Props) {
           const catTags = tags.filter((t) => t.category === cat);
           return (
             <div key={cat}>
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/35 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#b09080' }}>
                 {TAG_CATEGORY_LABELS[cat]}
               </p>
               {catTags.length === 0 ? (
-                <p className="text-sm text-white/25 italic">（尚無標籤）</p>
+                <p className="text-sm italic" style={{ color: '#c0b0a0' }}>（尚無標籤）</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {catTags.map((tag) => (
-                    <div key={tag.tag_id}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 text-white/70 text-sm group transition-colors hover:border-white/20"
-                      style={{ background: 'rgba(255,255,255,0.07)' }}>
+                    <div
+                      key={tag.tag_id}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm group transition-colors"
+                      style={{ background: 'rgba(139,94,60,0.07)', borderColor: '#ddd4c5', color: '#6b5244' }}
+                    >
                       {editTarget?.tag_id === tag.tag_id ? (
                         <>
                           <input
@@ -113,18 +124,20 @@ export default function TagManager({ tags, restaurants, onRefresh }: Props) {
                             value={editLabel}
                             onChange={(e) => setEditLabel(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleUpdate(tag)}
-                            className="w-28 bg-transparent text-sm text-white outline-none border-b border-white/30"
+                            className="w-28 bg-transparent text-sm outline-none border-b"
+                            style={{ color: '#2a1a0e', borderColor: '#8b5e3c' }}
                           />
-                          <button onClick={() => handleUpdate(tag)} className="text-[#ff792c] text-xs font-semibold hover:text-[#ff9a5c]">✓</button>
-                          <button onClick={() => setEditTarget(null)} className="text-white/35 text-xs hover:text-white/60">✕</button>
+                          <button onClick={() => handleUpdate(tag)} className="text-xs font-semibold" style={{ color: '#8b5e3c' }}>✓</button>
+                          <button onClick={() => setEditTarget(null)} className="text-xs" style={{ color: '#a89080' }}>✕</button>
                         </>
                       ) : (
                         <>
                           <span>{tag.label}</span>
-                          <span className="text-xs text-white/30">({usageCount(tag.label)})</span>
+                          <span className="text-xs" style={{ color: '#b09080' }}>({usageCount(tag.label)})</span>
                           <button
                             onClick={() => { setEditTarget(tag); setEditLabel(tag.label); }}
-                            className="hidden group-hover:inline text-white/30 hover:text-white/60 transition-colors ml-1"
+                            className="hidden group-hover:inline ml-1 transition-colors"
+                            style={{ color: '#a89080' }}
                             title="重新命名"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -133,7 +146,8 @@ export default function TagManager({ tags, restaurants, onRefresh }: Props) {
                           </button>
                           <button
                             onClick={() => setConfirmDelete(tag)}
-                            className="hidden group-hover:inline text-white/20 hover:text-red-400 transition-colors"
+                            className="hidden group-hover:inline transition-colors"
+                            style={{ color: '#c0a8a0' }}
                             title="刪除"
                           >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -151,21 +165,33 @@ export default function TagManager({ tags, restaurants, onRefresh }: Props) {
         })}
       </div>
 
-      {/* Delete confirm modal */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={(e) => e.target === e.currentTarget && setConfirmDelete(null)}>
-          <div className="backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-6 max-w-sm w-full" style={{ background: 'rgba(20,8,0,0.88)' }}>
-            <h3 className="font-serif font-bold text-lg text-white mb-2">確定刪除標籤？</h3>
-            <p className="text-sm text-white/50 mb-2">
-              標籤「{confirmDelete.label}」目前被 <strong className="text-white/70">{usageCount(confirmDelete.label)} 間店家</strong>使用。
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(42,26,14,0.40)', backdropFilter: 'blur(6px)' }}
+          onClick={(e) => e.target === e.currentTarget && setConfirmDelete(null)}
+        >
+          <div className="rounded-2xl border p-6 max-w-sm w-full" style={{ background: '#faf8f4', borderColor: '#ddd4c5', boxShadow: '0 8px 24px rgba(42,26,14,0.12)' }}>
+            <h3 className="font-serif font-bold text-lg mb-2" style={{ color: '#2a1a0e' }}>確定刪除標籤？</h3>
+            <p className="text-sm mb-2" style={{ color: '#9b8070' }}>
+              標籤「{confirmDelete.label}」目前被{' '}
+              <strong style={{ color: '#6b5244' }}>{usageCount(confirmDelete.label)} 間店家</strong>使用。
             </p>
-            <p className="text-sm text-white/35 mb-6">刪除後，這些店家的該標籤將會移除。</p>
+            <p className="text-sm mb-6" style={{ color: '#a89080' }}>刪除後，這些店家的該標籤將會移除。</p>
             <div className="flex gap-3">
-              <button onClick={() => setConfirmDelete(null)}
-                className="flex-1 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-white/60 hover:bg-white/8 transition-colors"
-                style={{ background: 'rgba(255,255,255,0.05)' }}>取消</button>
-              <button onClick={() => handleDelete(confirmDelete)} disabled={pending}
-                className="flex-1 py-2.5 rounded-xl bg-red-500/80 text-white text-sm font-semibold hover:bg-red-500 disabled:opacity-50 transition-colors">
+              <button
+                onClick={() => setConfirmDelete(null)}
+                className="flex-1 py-2.5 rounded-xl border text-sm font-medium transition-colors"
+                style={{ background: 'rgba(139,94,60,0.06)', borderColor: '#ddd4c5', color: '#6b5244' }}
+              >
+                取消
+              </button>
+              <button
+                onClick={() => handleDelete(confirmDelete)}
+                disabled={pending}
+                className="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold disabled:opacity-50 transition-colors"
+                style={{ background: '#b05050' }}
+              >
                 {pending ? '刪除中…' : '確定刪除'}
               </button>
             </div>

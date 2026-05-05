@@ -8,7 +8,7 @@ interface Props {
   disabled?: boolean;
 }
 
-const COLORS = ['#ff792c', '#1a1a1a'];
+const COLORS = ['#8b5e3c', '#f5f0e8'];
 
 export default function SpinWheel({ names, onResult, disabled }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -52,36 +52,39 @@ export default function SpinWheel({ names, onResult, disabled }: Props) {
       ctx.arc(r, r, r - 2, start, end);
       ctx.closePath();
       const segColor = COLORS[i % COLORS.length];
-      ctx.fillStyle = isWinner ? '#FFD700' : segColor;
+      ctx.fillStyle = isWinner ? '#c4956a' : segColor;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
-      ctx.lineWidth = isWinner ? 3 : 2;
+      ctx.strokeStyle = 'rgba(139,94,60,0.20)';
+      ctx.lineWidth = isWinner ? 3 : 1.5;
       ctx.stroke();
 
       ctx.save();
       ctx.translate(r, r);
       ctx.rotate(start + arc / 2);
       ctx.textAlign = 'right';
-      // orange segment → white text; black segment → orange text; winner → dark gold
-      const textColor = isWinner ? '#7B4A00' : (segColor === '#1a1a1a' ? '#ff792c' : 'white');
+      const textColor = isWinner ? '#3d2008' : (segColor === '#f5f0e8' ? '#8b5e3c' : '#faf8f4');
       ctx.fillStyle = textColor;
       const fontSize = Math.max(10, Math.min(14, (r * 0.9) / (name.length * 0.65)));
-      ctx.font = `bold ${fontSize}px 'Noto Serif TC', serif`;
-      ctx.shadowColor = 'rgba(0,0,0,0.3)';
-      ctx.shadowBlur = 3;
+      ctx.font = `600 ${fontSize}px 'Noto Serif TC', serif`;
+      ctx.shadowColor = 'rgba(42,26,14,0.15)';
+      ctx.shadowBlur = 2;
       const maxWidth = r - 28;
       const displayName = name.length > 8 ? name.slice(0, 7) + '…' : name;
       ctx.fillText(displayName, r - 14, fontSize / 3, maxWidth);
       ctx.restore();
     });
 
+    // Center circle
     ctx.beginPath();
     ctx.arc(r, r, 22, 0, 2 * Math.PI);
-    ctx.fillStyle = 'white';
-    ctx.shadowColor = 'rgba(0,0,0,0.15)';
+    ctx.fillStyle = '#f0efeb';
+    ctx.shadowColor = 'rgba(42,26,14,0.12)';
     ctx.shadowBlur = 8;
     ctx.fill();
     ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(139,94,60,0.30)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
   }
 
   function flashWinner(finalAngle: number, winnerIndex: number, callback: () => void) {
@@ -146,31 +149,33 @@ export default function SpinWheel({ names, onResult, disabled }: Props) {
   return (
     <div ref={containerRef} className="flex flex-col items-center gap-6 w-full">
       <div className="relative" style={{ width: size, height: size }}>
+        {/* Pointer */}
         <div
           className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 z-10 ${flashing ? 'animate-pointer-bounce' : ''}`}
           style={{
             width: 0, height: 0,
             borderLeft: '12px solid transparent',
             borderRight: '12px solid transparent',
-            borderTop: '28px solid #ff792c',
-            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))',
+            borderTop: '28px solid #8b5e3c',
+            filter: 'drop-shadow(0 2px 4px rgba(42,26,14,0.15))',
           }}
         />
         <canvas
           ref={canvasRef}
           width={size}
           height={size}
-          className={`rounded-full shadow-2xl transition-shadow duration-300 ${spinning ? 'wheel-spinning' : ''}`}
-          style={{ display: 'block' }}
+          className={`rounded-full transition-shadow duration-300 ${spinning ? 'wheel-spinning' : ''}`}
+          style={{ display: 'block', boxShadow: '0 4px 24px rgba(42,26,14,0.12)' }}
         />
       </div>
 
       <button
         onClick={spin}
         disabled={isActive || disabled}
-        className="px-12 py-4 rounded-2xl bg-[#ff792c] text-white font-bold text-lg tracking-wide shadow-lg hover:bg-[#e8681e] active:scale-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-12 py-4 rounded-2xl text-white font-bold text-lg tracking-wide active:scale-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+        style={{ background: isActive ? '#a07050' : '#8b5e3c', boxShadow: '0 4px 16px rgba(42,26,14,0.18)' }}
       >
-        {spinning ? '旋轉中…' : flashing ? '🎯 就是你！' : '轉！'}
+        {spinning ? '旋轉中…' : flashing ? '✦ 就是你！' : '轉！'}
       </button>
     </div>
   );

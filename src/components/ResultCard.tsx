@@ -10,7 +10,7 @@ interface Props {
   resetMessage?: string;
 }
 
-const CONFETTI_COLORS = ['#ff792c', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6b9d', '#c77dff', '#ffb347', '#2ec4b6'];
+const CONFETTI_COLORS = ['#8b5e3c', '#c4956a', '#6b7c5e', '#9b8070', '#d4b896', '#7a6555', '#c9a87c', '#4a3728'];
 
 function Confetti() {
   const pieces = useMemo(() =>
@@ -48,21 +48,24 @@ function Confetti() {
 
 export default function ResultCard({ restaurant, onReroll, isRerolling, resetMessage }: Props) {
   return (
-    <div className="animate-result-pop relative backdrop-blur-xl rounded-3xl shadow-2xl border border-white/15 p-8 max-w-md w-full mx-auto overflow-hidden" style={{ background: 'rgba(255,255,255,0.07)' }}>
+    <div
+      className="animate-result-pop relative rounded-3xl p-8 max-w-md w-full mx-auto overflow-hidden border flex flex-col"
+      style={{ background: '#faf8f4', borderColor: '#ddd4c5', boxShadow: '0 4px 16px rgba(42,26,14,0.10)', minHeight: '540px' }}
+    >
       <Confetti />
 
       {resetMessage && (
-        <div className="relative mb-4 text-center text-sm text-[#ff792c] bg-orange-500/15 border border-orange-500/20 rounded-xl px-4 py-2">
+        <div className="relative mb-4 text-center text-sm rounded-xl px-4 py-2 border" style={{ color: '#8b5e3c', background: 'rgba(139,94,60,0.08)', borderColor: 'rgba(139,94,60,0.18)' }}>
           {resetMessage}
         </div>
       )}
 
       <div className="relative mb-6">
-        <h2 className="font-serif text-3xl font-bold text-white leading-tight">
+        <h2 className="font-serif text-3xl font-bold leading-tight" style={{ color: '#2a1a0e' }}>
           {restaurant.name}
         </h2>
         {restaurant.note && (
-          <p className="mt-2 text-white/55 text-sm leading-relaxed">{restaurant.note}</p>
+          <p className="mt-2 text-sm leading-relaxed" style={{ color: '#9b8070' }}>{restaurant.note}</p>
         )}
       </div>
 
@@ -71,7 +74,8 @@ export default function ResultCard({ restaurant, onReroll, isRerolling, resetMes
           {restaurant.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full text-xs font-medium bg-orange-500/20 text-[#ff9a5c] border border-orange-500/25"
+              className="px-3 py-1 rounded-full text-xs font-medium border"
+              style={{ background: 'rgba(139,94,60,0.10)', color: '#8b5e3c', borderColor: 'rgba(139,94,60,0.22)' }}
             >
               {tag}
             </span>
@@ -80,8 +84,8 @@ export default function ResultCard({ restaurant, onReroll, isRerolling, resetMes
       )}
 
       {restaurant.address && (
-        <div className="relative flex items-start gap-2 text-white/50 text-sm mb-3">
-          <svg className="w-4 h-4 mt-0.5 shrink-0 text-white/35" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="relative flex items-start gap-2 text-sm mb-3" style={{ color: '#9b8070' }}>
+          <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: '#b09080' }}>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
@@ -94,7 +98,8 @@ export default function ResultCard({ restaurant, onReroll, isRerolling, resetMes
           href={restaurant.google_maps_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative inline-flex items-center gap-1.5 text-sm text-[#ff792c] hover:text-[#ff9a5c] hover:underline mb-6 transition-colors"
+          className="relative inline-flex items-center gap-1.5 text-sm hover:underline mb-6 transition-colors"
+          style={{ color: '#8b5e3c' }}
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -103,10 +108,12 @@ export default function ResultCard({ restaurant, onReroll, isRerolling, resetMes
         </a>
       )}
 
+      <div className="flex-1" />
       <button
         onClick={onReroll}
         disabled={isRerolling}
-        className="relative w-full py-3 rounded-2xl border border-white/15 text-white font-semibold text-sm tracking-wide hover:bg-white/10 active:scale-[0.98] transition-all disabled:opacity-50" style={{ background: 'rgba(255,255,255,0.08)' }}
+        className="relative w-full py-3 rounded-2xl border font-semibold text-sm tracking-wide transition-all active:scale-[0.98] disabled:opacity-50"
+        style={{ background: 'rgba(139,94,60,0.06)', borderColor: '#ddd4c5', color: '#6b5244' }}
       >
         再抽一次
       </button>

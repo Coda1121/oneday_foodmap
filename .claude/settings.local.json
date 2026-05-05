@@ -2,14 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(git clone *)",
-      "Bash(git init *)",
-      "Bash(git remote *)",
-      "Bash(git fetch *)",
-      "Bash(git checkout *)",
-      "Bash(git reset *)",
-      "mcp__Claude_Preview__preview_start",
-      "Bash(npm install *)",
-      "Bash(netstat -ano)"
+      "PowerShell(cd \"C:\\\\Users\\\\user\\\\Desktop\\\\oneday_foodmap\"; $job = Start-Job -ScriptBlock { Set-Location \"C:\\\\Users\\\\user\\\\Desktop\\\\oneday_foodmap\"; & \"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\" run dev 2>&1 }; Start-Sleep -Seconds 10; Receive-Job $job | Select-Object -Last 15)",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Sleep -Seconds 10; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 5; \"HTTP $\\($r.StatusCode\\) - 伺服器正常運行\" } catch { \"尚未就緒：$\\($_.Exception.Message\\)\" })"
     ]
   }
 }
